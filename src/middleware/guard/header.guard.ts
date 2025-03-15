@@ -18,7 +18,7 @@ export class HeaderGuard implements CanActivate {
     }
     
     if(request.headers.authorization){
-      request.headers['users-data'] = await this.validateAuth(request.headers.authorization)
+      request.headers['user_data'] = await this.validateAuth(request.headers.authorization)
     }
  
     return true

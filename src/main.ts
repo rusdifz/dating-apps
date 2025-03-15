@@ -30,7 +30,7 @@ async function bootstrap() {
 
   // build docs, do not forget to change description
   const config = new DocumentBuilder()
-    .setTitle('Rusdi Dating API')
+    .setTitle('API Dating Apps')
     .setVersion('1.0')
     .build();
   

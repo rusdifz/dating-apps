@@ -10,7 +10,10 @@ export class ReqGetListProfileDTO  extends PaginationDTO{
 
     @IsOptional()
     @IsString()
-    user_exclude: string
+    user_exclude?: string[]
+
+    @IsString()
+    username_me: string
 
 }
 

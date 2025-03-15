@@ -6,7 +6,7 @@ import { PackagesPremiumRepository } from './packages-premium.repository';
 import { RespBuyPackage, RespPackageList } from './dto/response.dto';
 import { mapDbToResp } from './mappings/packages-premium.mapping';
 import { SubscriptionType } from 'src/common/enums/package.enum';
-import { dayjs } from 'src/common/helpers/date.helper';
+import { subscriptionMonth, subscriptionYear } from 'src/common/helpers/date.helper';
 
 @Injectable()
 export class PackagesPremiumService {
@@ -18,7 +18,7 @@ export class PackagesPremiumService {
 
         const getDetail = await this.repository.getPackage(body.package_id)
 
-        const expiryDate = getDetail.subscription_type == SubscriptionType.MONTH ? dayjs().add(1, 'month').format('YYYY-MM-DD') :  dayjs().add(1, 'year').format('YYYY-MM-DD')
+        const expiryDate = getDetail.subscription_type == SubscriptionType.MONTH ? subscriptionMonth : subscriptionYear
 
         const payload = {
             package_id: body.package_id, 

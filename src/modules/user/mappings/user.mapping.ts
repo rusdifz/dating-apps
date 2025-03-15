@@ -1,3 +1,4 @@
+import { dayjs } from "src/common/helpers/date.helper";
 import { RespUser, RespUserAuth } from "../dto/response.dto";
 import { UsersEntity } from "../entity/user.entity";
 
@@ -46,5 +47,40 @@ export async function mapDbToRespAuth(payload: UsersEntity): Promise<RespUserAut
         password: payload.password, 
         is_premium: payload.is_premium, 
         is_verified: payload.is_verified
+    }
+}
+
+export async function mapDummyToDB(dt: any): Promise<UsersEntity> {
+    return {
+        username: dt.username, 
+        email: dt.email, 
+        password: dt.password,
+        first_name: dt.firstName, 
+        last_name: dt.lastName,
+        is_verified: false, 
+        is_premium: false,
+        bio: '',
+        profile_picture: dt.image,
+        age: dt.age,
+        gender: dt.gender,
+        city: dt.address.city,
+        province: dt.address.state,
+        registration_date: dayjs().format('YYYY-MM-DD HH:mm:ss')
+    }
+}
+
+export async function mapDummyToResp(dt: any): Promise<RespUser> {
+    return {
+        username: dt.username, 
+        email: dt.email, 
+        fullname: dt.firstName+' '+dt.lastName,
+        is_verified: false,
+        is_premium: false,
+        bio: '',
+        profile_picture: dt.image,
+        age: dt.age, 
+        gender: dt.gender,
+        city: dt.address.city,
+        province: dt.address.state
     }
 }

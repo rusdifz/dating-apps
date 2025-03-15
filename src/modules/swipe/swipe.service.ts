@@ -1,15 +1,25 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { 
+    Injectable, 
+    BadRequestException, 
+    NotFoundException,
+    Inject,
+    forwardRef
+} from '@nestjs/common';
 
 import { UserService } from '../user/user.service';
 
+import { SwipeEntity } from './entity/swipe.entity';
 import { SwipeRepository } from './swipe.repository';
+
 import { dayjs } from 'src/common/helpers/date.helper';
 import { ReqCreateSwipeDTO } from './dto/request.dto';
-import { Swipe } from 'src/common/enums/swipe.enum';
+import { Swipe } from '../../common/enums/swipe.enum';
+import { BadRequestSwipe } from '../../common/const/custom-status-error.const';
 
 @Injectable()
 export class SwipeService {
     constructor(
+        @Inject(forwardRef(() => UserService))
         private readonly userService: UserService,
         private readonly repository: SwipeRepository
     ){}
@@ -25,7 +35,7 @@ export class SwipeService {
                 const isReached = await this.checkSwipeQuota(payload.from_user)
 
                 if(!isReached){
-                    throw new BadRequestException("You're out of swipes for today! Upgrade to premium to enjoy unlimited swipes and more exclusive features. Get Premium now to continue swiping and find your perfect match!")
+                    throw new BadRequestException(BadRequestSwipe)
                 }
 
             }
@@ -57,7 +67,7 @@ export class SwipeService {
                 const isReached = await this.checkSwipeQuota(payload.from_user)
 
                 if(!isReached){
-                    throw new BadRequestException("You're out of swipes for today! Upgrade to premium to enjoy unlimited swipes and more exclusive features. Get Premium now to continue swiping and find your perfect match!")
+                    throw new BadRequestException(BadRequestSwipe)
                 }
 
             }
@@ -75,6 +85,14 @@ export class SwipeService {
         }
 
         throw new NotFoundException("User not found")
+
+    }
+
+    async getSwipeDone(user_id: string): Promise<SwipeEntity[]>{
+        
+        const findData = await this.repository.getSwipeDone(user_id)
+
+        return findData
 
     }
 

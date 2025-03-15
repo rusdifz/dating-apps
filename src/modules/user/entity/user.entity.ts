@@ -5,7 +5,7 @@ import { Gender } from "src/common/enums/user.enum";
 export class UsersEntity {
 
     @PrimaryGeneratedColumn('uuid')
-    ID: string 
+    ID?: string 
 
     @Column({type: 'varchar', length: 200, nullable: false})
     username: string
@@ -46,13 +46,13 @@ export class UsersEntity {
     @Column({type: 'varchar', length: 100})
     province: string
     
-    @CreateDateColumn({type: 'datetime'})
+    @CreateDateColumn({type: 'timestamp'})
     registration_date: string
 
-    @UpdateDateColumn({type: 'datetime'})
-    update_at: string
+    @UpdateDateColumn({type: 'timestamp'})
+    update_at?: string
 
-    @DeleteDateColumn({type: 'datetime'})
-    delete_at: string
+    @DeleteDateColumn({type: 'timestamp'})
+    delete_at?: string
 
 }

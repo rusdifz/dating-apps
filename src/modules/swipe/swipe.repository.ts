@@ -1,4 +1,7 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { 
+    Injectable, 
+    InternalServerErrorException 
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { 
     FindManyOptions, 
@@ -80,6 +83,24 @@ export class SwipeRepository{
 
         return { data: findData[0], count: findData[1] }
         
+    }
+
+    async getSwipeDone(user_id: string): Promise<SwipeEntity[]>{
+       
+        const queryNotIn: FindManyOptions<SwipeEntity> = {
+            select: {
+                to_user: true
+            },
+            where: {
+                from_user: user_id
+            }
+        } 
+
+        const dataSwipe = await this.swipeEntity.find(queryNotIn)
+
+        return dataSwipe
+
+
     }
 
 }

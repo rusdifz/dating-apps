@@ -1,0 +1,167 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/dating-apps/auth/signup": {
+      "post": {
+        "operationId": "AuthController_Signup",
+        "summary": "create comment in article detail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth Login and Signup"
+        ]
+      }
+    },
+    "/dating-apps/auth/login": {
+      "post": {
+        "operationId": "AuthController_Login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth Login and Signup"
+        ]
+      }
+    },
+    "/dating-apps/user/list/profile": {
+      "get": {
+        "operationId": "UserController_getListProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/dating-apps/swipe/right": {
+      "post": {
+        "operationId": "SwipeController_Signup",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqCreateSwipeDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/dating-apps/swipe/left": {
+      "post": {
+        "operationId": "SwipeController_Login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqCreateSwipeDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/dating-apps/packages-premium/buy": {
+      "post": {
+        "operationId": "PackagesPremiumController_buyPackage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqBuyPackageDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/dating-apps/packages-premium/list": {
+      "get": {
+        "operationId": "PackagesPremiumController_getListPackage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "API Dating Apps",
+    "description": "",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "SignupDTO": {
+        "type": "object",
+        "properties": {}
+      },
+      "LoginDTO": {
+        "type": "object",
+        "properties": {}
+      },
+      "ReqCreateSwipeDTO": {
+        "type": "object",
+        "properties": {}
+      },
+      "ReqBuyPackageDTO": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}

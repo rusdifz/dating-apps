@@ -16,13 +16,13 @@ export class SwipeEntity {
     @Column({type: 'varchar', length: 200})
     swipe_type: Swipe
 
-    @CreateDateColumn({type: 'datetime'})
+    @CreateDateColumn({type: 'timestamp'})
     created_at: string
 
-    @UpdateDateColumn({type: 'datetime'})
+    @UpdateDateColumn({type: 'timestamp'})
     update_at: string
 
-    @DeleteDateColumn({type: 'datetime'})
+    @DeleteDateColumn({type: 'timestamp'})
     delete_at: string
 
 }

@@ -6,18 +6,5 @@ dayjs.extend(utc); dayjs.extend(timezone);
 
 export { dayjs }
 
-export function compareInSeconds(dateA: any, dateB: any){
-
-    // Parse the dates using Day.js
-    const firstDate = dayjs(dateA)
-    const secondDate = dayjs(dateB)
-
-     // Calculate the difference in milliseconds
-    const diffInMilliseconds = secondDate.diff(firstDate);
-
-    // Convert the difference to seconds
-    const diffInSeconds = diffInMilliseconds / 1000;
-
-    return diffInSeconds;
-
-}
+export const subscriptionMonth = dayjs().add(1, 'month').format('YYYY-MM-DD') 
+export const subscriptionYear = dayjs().add(1, 'year').format('YYYY-MM-DD') 

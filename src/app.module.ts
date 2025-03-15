@@ -7,6 +7,7 @@ import { DbModule } from './config/db/db.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { SwipeModule } from './modules/swipe/swipe.module';
 import { UserModule } from './modules/user/user.module';
+import { PackagesPremiumModule } from './modules/packages-premium/packages-premium.module';
 
 @Module({
   imports: [
@@ -14,7 +15,8 @@ import { UserModule } from './modules/user/user.module';
     DbModule,
     AuthModule, 
     SwipeModule, 
-    UserModule
+    UserModule,
+    PackagesPremiumModule
   ]
 })
 export class AppModule {}

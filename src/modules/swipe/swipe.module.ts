@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Inject, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { SwipeEntity } from './entity/swipe.entity';
@@ -14,13 +14,14 @@ import { UserModule } from '../user/user.module';
     TypeOrmModule.forFeature([
       SwipeEntity
     ]),
-    UserModule
+    forwardRef(()=> UserModule)
   ],
   providers: [ 
     SwipeRepository, 
     SwipeService
   ],
-  controllers: [ SwipeController ]
+  controllers: [ SwipeController ],
+  exports: [ SwipeService ]
 })
 
 export class SwipeModule {}

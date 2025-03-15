@@ -9,17 +9,16 @@ import {
     DataSource 
 } from 'typeorm';
 
-import { UsersEntity } from './entity/user.entity';
-import { SwipeEntity } from '../swipe/entity/swipe.entity';
+import { UsersEntity } from '../entity/user.entity';
 
-import { SignupDTO } from '../auth/dto/request.dto';
+import { SignupDTO } from '../../auth/dto/request.dto';
+import { ReqGetListProfileDTO } from '../dto/request.dto';
 
 @Injectable()
-export class UsersRepository{
+export class UserRepository{
     constructor(
         private readonly dataSource: DataSource,
-        @InjectRepository(UsersEntity) private readonly users: Repository<UsersEntity>,
-        @InjectRepository(SwipeEntity) private readonly swipeEntity: Repository<SwipeEntity>
+        @InjectRepository(UsersEntity) private readonly users: Repository<UsersEntity>
     ){}
 
     async getProfile(username: string){
@@ -49,22 +48,7 @@ export class UsersRepository{
 
     }
 
-    async getProfileList(props: any): Promise<{ data: UsersEntity[], count: number}>{
-
-        const queryNotIn: FindManyOptions<SwipeEntity> = {
-            select: {
-                to_user: true
-            },
-            where: {
-                from_user: props.user_exclued
-            }
-        } 
-
-        const dataSwipe = await this.swipeEntity.find(queryNotIn)
-
-        let excludeUsers = dataSwipe.length > 0 ? dataSwipe.map( dt => { return dt.to_user }) : []
-
-        excludeUsers.push(props.user_exclued)
+    async getProfileList(props: ReqGetListProfileDTO): Promise<{ data: UsersEntity[], count: number}>{
 
         const queryListProfile: FindManyOptions<UsersEntity> = {
             select: {
@@ -79,7 +63,34 @@ export class UsersRepository{
                 province: true
             },
             where: {
-                username: Not(In(excludeUsers))
+                username: Not(In(props.user_exclude))
+            },
+            take: props.limit, 
+            skip: (props.page-1)*props.limit
+        }
+
+        const listProfile =  await this.users.findAndCount(queryListProfile)
+
+        return { data: listProfile[0], count: listProfile[1]}
+
+    }
+
+    async getProfileList2(props: any): Promise<{ data: UsersEntity[], count: number}>{
+
+        const queryListProfile: FindManyOptions<UsersEntity> = {
+            select: {
+                username: true, 
+                first_name: true, 
+                last_name: true, 
+                bio: true, 
+                age: true, 
+                gender: true,
+                profile_picture: true, 
+                city: true, 
+                province: true
+            },
+            where: {
+                username: Not(In(props.user_exclude))
             },
             take: props.limit, 
             skip: (props.page-1)*props.limit
@@ -120,7 +131,35 @@ export class UsersRepository{
     }
 
     async createUser(payload: SignupDTO): Promise<UsersEntity>{
-        // return await this.users.save(payload)
+
+        const queryRunner = this.dataSource.createQueryRunner();
+        await queryRunner.connect();
+
+        try {
+            
+            // start transaction using query runner
+            await queryRunner.startTransaction();
+
+            const saveData = await queryRunner.manager.save(UsersEntity, payload)
+           
+            // commit transaction
+            await queryRunner.commitTransaction();
+
+            return saveData
+
+        } catch (error) {
+             // rollback transaction when error
+             await queryRunner.rollbackTransaction();
+             console.log(error);
+             throw new InternalServerErrorException('Transaction failed');
+        } finally {
+            // release query runner connection
+            await queryRunner.release();
+        }
+
+    }
+
+    async createUserFromDummy(payload: UsersEntity): Promise<UsersEntity>{
 
         const queryRunner = this.dataSource.createQueryRunner();
         await queryRunner.connect();

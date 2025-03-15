@@ -1,0 +1,2 @@
+export const BadRequestSwipe = `You're out of swipes for today! Upgrade to premium 
+    to enjoy unlimited swipes and more exclusive features. Get Premium now to continue swiping and find your perfect match!`

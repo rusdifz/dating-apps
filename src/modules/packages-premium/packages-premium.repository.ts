@@ -21,8 +21,7 @@ import {
 export class PackagesPremiumRepository{
     constructor(
         private readonly dataSource: DataSource,
-        @InjectRepository(PackageEntity) private readonly packageEntity: Repository<PackageEntity>,
-        @InjectRepository(PurchaseEntity) private readonly purchaseEntity: Repository<PurchaseEntity>
+        @InjectRepository(PackageEntity) private readonly packageEntity: Repository<PackageEntity>
     ){}
 
     async getListPackages(props: ReqGetListPackageDTO): Promise<{data: PackageEntity[], count: number}>{
